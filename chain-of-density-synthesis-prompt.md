@@ -32,7 +32,9 @@ Density never overrides fidelity. The last or densest candidate is not automatic
 
 ## 2. Research basis and design consequences
 
-The original CoD method generates an entity-sparse summary and performs five fixed-length rewrites, adding one to three salient missing entities per iteration. Its 100-article CNN/DailyMail study found increasing density, abstraction, fusion, and reduced lead bias, but also a readability and coherence tradeoff. Human preference centered on intermediate density, with a median preferred step of three, and annotator agreement was low. Exact word-count equality controlled an experimental confound; it was not established as a universal production optimum. The study was limited to news and GPT-4. Therefore, this framework retains iterative fixed-budget densification but replaces exact equality with a ceiling and final-step selection with rubric-based candidate selection. [Adams et al., 2023](https://aclanthology.org/2023.newsum-1.7/)
+The original CoD method generates an entity-sparse summary and performs five fixed-length rewrites, adding one to three salient missing entities per iteration. Its 100-article CNN/DailyMail study found increasing density, abstraction, fusion, and reduced lead bias, but also a readability and coherence tradeoff. Human preference centered on intermediate density, with a median preferred step of three, and annotator agreement was low. Two limits on what that study licenses. It never compared a densified summary against an ordinary one — no annotator saw a chain-of-density summary beside a vanilla-prompt summary, so every comparison was between steps of one chain, and the paper's own wording for the cross-system reading is "roughly infer." And it selected nothing: there is no final-step rule in the paper to replace, because the paper ships all five steps as data. The study was limited to news and to GPT-4.
+
+Therefore this framework retains iterative fixed-budget densification and makes two changes it can defend. Exact word-count equality controlled an experimental confound and is relaxed to a **band with a floor and a ceiling** — never a ceiling alone, because a candidate sitting well under budget has no compression pressure on it and compression is the mechanism the whole method rests on. And candidate selection is by audit rubric rather than by density, since the study's own data show the densest step is the least preferred non-trivial one. [Adams et al., 2023](https://aclanthology.org/2023.newsum-1.7/)
 
 A 2025 application to mobile-app reviews found that a domain-adapted CoD prompt could increase semantic density while maintaining readability in that setting, but this remains a domain-specific extension rather than proof of universal generalization. [Shrestha and Mahmoud, 2025](https://arxiv.org/abs/2506.14192)
 
@@ -70,7 +72,7 @@ Each source or chunk must have a stable identifier.
     <audience>{Intended_Readers}</audience>
     <output_form>{Report_Abstract_Brief_Article_Or_Other_Form}</output_form>
     <target_length unit="words">{Positive_Integer_Or_Range}</target_length>
-    <density_rounds>{Integer_From_2_To_5_Default_3}</density_rounds>
+    <density_rounds>{Integer_From_2_To_3_Default_3}</density_rounds>
     <citation_style>{Inline_Source_IDs_Or_Named_Style}</citation_style>
     <quote_policy>NO_QUOTES | SHORT_QUOTES_WHEN_ESSENTIAL</quote_policy>
     <show_audit>true | false</show_audit>
@@ -212,7 +214,7 @@ Phase 2: Draft the sparse baseline
 4. Stay within the target length. Do not use filler to reach it.
 
 Phase 3: Run the evidence-density chain
-Create the configured number of progressively denser candidates. Keep each candidate within the same target length budget.
+Create the configured number of progressively denser candidates. Hold every candidate inside a band of plus or minus five percent of the target length budget — under the floor as well as over the ceiling, because a candidate that never approaches its budget was never compressed. No candidate may be longer than the first one. Carry every entity, citation, qualifier and disagreement from the previous candidate into the next; when space runs out, fuse fewer new entities rather than dropping an old one.
 
 For each round:
 1. Identify one to three missing evidence units or claim clusters with the highest marginal value.

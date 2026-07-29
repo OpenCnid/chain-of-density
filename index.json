@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-07-17",
+  "updated": "2026-07-29",
   "repo": "https://github.com/OpenCnid/chain-of-density",
   "notes": [
     {
@@ -23,8 +23,10 @@
       "pinned_date": "2023-09-08",
       "source_license": "arXiv.org perpetual non-exclusive license 1.0",
       "date_summarized": "2026-07-17",
-      "verified_against_source": "2026-07-17",
+      "verified_against_source": "2026-07-29",
       "tier_budget_words": 150,
+      "tier_budget_tolerance": 0.05,
+      "tier_count": 3,
       "tags": ["summarization", "prompting", "chain-of-density", "evaluation", "gpt-4"]
     }
   ]
