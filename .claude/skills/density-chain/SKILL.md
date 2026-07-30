@@ -1,25 +1,55 @@
 ---
 name: density-chain
-description: Write an OpenCnid five-tier chain-of-density note for a research paper, or scaffold a complete new paper repo around one. Use whenever the user asks to add, summarize, note, recognize, or "make a repo for" a research paper (arXiv, ACL Anthology, a lab blog post — any published research), mentions a density chain, CoD note, tier note, paper note, or the OpenCnid paper-repo collection — even if they never name this skill. Also use when updating, re-verifying, or extending existing OpenCnid paper repos, including batch runs across many paper repos at once. Also runs in SYSTEM MODE — a chain-of-density map of a whole codebase or system rather than a paper — a branching "density-trellis" reverse-engineered from the project's commit history, written to docs/density-chain/DENSITY-CHAIN.md with an interactive HTML+SVG render. Use system mode when the user asks to map, summarize at increasing density, or make a density-chain / density-trellis of a project, engine, codebase, or its features and roadmap.
+description: Write an OpenCnid three-tier chain-of-density note for a research paper, or scaffold a complete new paper repo around one. Use whenever the user asks to add, summarize, note, recognize, or "make a repo for" a research paper (arXiv, ACL Anthology, a lab blog post — any published research), mentions a density chain, CoD note, tier note, paper note, or the OpenCnid paper-repo collection — even if they never name this skill. Also use when updating, re-verifying, or extending existing OpenCnid paper repos, including batch runs across many paper repos at once. Also runs in SYSTEM MODE — a chain-of-density map of a whole codebase or system rather than a paper — a branching "density-trellis" reverse-engineered from the project's commit history, written to docs/density-chain/DENSITY-CHAIN.md with an interactive HTML+SVG render. Use system mode when the user asks to map, summarize at increasing density, or make a density-chain / density-trellis of a project, engine, codebase, or its features and roadmap.
 ---
 
 # density-chain
 
-Produce OpenCnid's house artifact: a five-tier chain-of-density note on a research
+Produce OpenCnid's house artifact: a three-tier chain-of-density note on a research
 paper, verified against the source, living in a repo named after the paper.
+
+## Who reads a note
+
+This skill prepares summaries optimized for human, AI, and agentic readers. The
+last of those shapes most of the rules below, and it is the reader a later
+session forgets, because the study the method comes from measured only humans.
+
+An agent arrives with a context budget rather than an attention span. It
+retrieves one tier instead of skimming the chain, and it treats the tier it
+retrieved as complete — there is no glance upward to catch what went missing on
+the way down. Three rules follow from that, and this is where they come from:
+
+- **Every tier is true standing alone.** The layer test is not tidiness. A
+  reader that stops at T1 acts on T1.
+- **A dropped qualifier is a changed claim.** A person often recovers it from
+  context. An agent carries it forward as fact.
+- **A locator is the only handle a reader has on you.** An agent cannot glance
+  at the figure and notice a number looks wrong; it can only follow the address.
 
 ## Why the rules are shaped this way
 
-Three findings from the method's own paper (Adams et al. 2023, arXiv:2309.04269)
+Four findings from the method's own paper (Adams et al. 2023, arXiv:2309.04269)
 drive everything below, so keep them in mind rather than following steps blindly:
 
-- **Fixed length is the engine.** Without a held word budget, "add detail" makes
-  a summary longer, never denser. Every tier must be rewritten *at the same
-  length*, not appended to.
-- **The best tier is not the densest.** Human preference peaked mid-chain
-  (median step 3), and annotators barely agreed with each other (Fleiss'
-  κ = 0.112). That is why we ship all five tiers and let the reader pick —
-  never just T5.
+- **Fixed length is the engine, and it binds on both sides.** Without a held word
+  budget, "add detail" makes a summary longer, never denser. Every tier is
+  rewritten *at the same length* — inside ±5%, not appended to. A **floor**
+  carries as much weight as a ceiling: a tier sitting under budget was never
+  compressed, and compression is the mechanism. The last tier is never longer
+  than the first.
+- **The best tier is not the densest, and three is enough.** Human preference
+  peaked mid-chain (median step 3, expected 3.06), and marginal density collapses
+  right after it — step 4 buys under a quarter of what step 2 buys. That is why
+  we ship **T1–T3** and let the reader pick, never just the densest. The paper ran
+  five steps in order to *find* the peak; we already know where it is.
+  (Annotators barely agreed, κ = 0.112. Draw nothing from that number in either
+  direction — it is as consistent with the summaries being hard to tell apart as
+  with taste differing. The tiers rest on something simpler: a reader arrives
+  with a budget, and three densities serve three budgets.)
+- **The paper never tested CoD against an ordinary prompt.** No annotator in that
+  study saw a chain-of-density summary beside a vanilla-prompt summary — every
+  comparison was between steps of one chain. Never write, or imply, that CoD
+  summarizes better than plain summarization. That trial does not exist.
 - **The collection is only ground truth because the source always wins.** Pin
   the exact version studied, record the verification date, and if note and paper
   ever disagree, fix the note. Authority runs paper → note → inspirations
@@ -63,10 +93,18 @@ GitHub at
    records which rendering the locators follow. A quantity you "remember" is
    a quantity you don't write.
 2. **Write the note as `density-chain.md`.** Follow METHOD.md's template
-   exactly: pinned frontmatter, a declared tier word budget held constant,
-   T1–T5, entity ledger with tier-introduced + locator per entity, a key
+   exactly: pinned frontmatter, a declared tier word budget held inside ±5%,
+   T1–T3, entity ledger with tier-introduced + locator per entity, a key
    results table of exact values, *our take* quarantined at the bottom, and a
    provenance section noting which rendering the locators follow.
+   Then **count it, do not eyeball it** — `node tools/tier-budget.mjs
+   density-chain.md` from the note's own repo (the script lives in
+   chain-of-density; from another paper repo, run it by relative path). It
+   holds every tier inside the declared band, refuses a tier that sits under
+   the floor as well as one over the ceiling, and refuses a chain whose last
+   tier is longer than its first. A budget nothing counts is a budget that
+   drifts: this note's own tiers ran 142 to 161 words against a declared 150,
+   densest tier longest, until a counter existed.
 3. **Index it.** Add or update `index.json` (schema: see the chain-of-density
    repo's copy). Trellis consumes these; a note without an index entry is
    invisible to the staleness machinery.
@@ -147,13 +185,22 @@ skill's).
 The subject is sometimes not a paper but a **whole system** — a codebase, an
 engine, a project's features and roadmap. Same method, different shape and home.
 
-**Shape — a trellis, not a spine.** A paper note is one spine (T1–T5). A system
+**Shape — a trellis, not a spine.** A paper note is one spine (T1–T3). A system
 is a **branching lattice**: a shared *trunk* (the whole system summarized at
 increasing density — T0 sentence, T1 paragraph, T2 class map) plus one *branch
 per subsystem class*. Each branch is its own fixed-length five-tier chain of
 density whose densification traverses time by salience:
 
     T1 {General_Essence} · T2–T3 {Current_Shipped_Machinery} · T4–T5 {Frontier_And_Future_Plans}
+
+**Why system mode keeps five where paper mode ships three.** They are not the
+same object. A branch's tiers partition *time-depth*; they are not five rewrites
+of one content at rising density, so T5 is a different subject from T4 rather
+than a denser account of it. The three-tier rule follows the paper's preference
+peak over a nested chain, and a partition is not a nested chain — so that rule
+does not reach here, and neither do the paper's density statistics. Say which
+kind of ladder an artifact carries; the two are easy to conflate and the claims
+that ride on them are different.
 
 Seed the classes from what the user names; branch out and add classes as
 coverage demands. Compose the trunk, a general→current→future cross-section
@@ -163,9 +210,13 @@ table, and a cross-link lattice yourself, after the branches exist.
 The commit log *is* the paper: `git log` reconstructs the true build order;
 design records and source are the locators. This is the system-mode form of "the
 source always wins." Status labels are load-bearing and must be *verified*, not
-assumed: `shipped-pinned` (committed code + a passing drill) ≠ `adopted /
-ratified-as-principle (no build)` ≠ `proposed / recorded-research`. A capability
-you cannot locate in the repo is one you do not write.
+assumed, against the **six** the map declares: `shipped-pinned` (committed code +
+a passing drill) ≠ `implemented, not accepted` ≠ `adopted / ratified-as-principle
+(no build)` ≠ `proposed / design-record` ≠ `recorded-research` ≠ `rolled back /
+retired`. That set is stated in three places — here, the map's own reading
+contract, and the folder README — and all three carry the same members; a
+taxonomy enumerated two ways is one nobody can check against. A capability you
+cannot locate in the repo is one you do not write.
 
 **Scale by fan-out (optional).** For a large system, spawn one read-only
 sub-agent per class against a shared, *verbatim* ground block and a rigid return
@@ -195,8 +246,10 @@ skills (Guardrail 15).
 
 The folder is the scalable home: one `<NAME>.md` / `<NAME>.html` pair per system,
 the whole engine being `DENSITY-CHAIN`. Everything in "Why the rules are shaped
-this way" and "Non-negotiables" still binds — fixed length per tier, ship all
-five, own words, exact locators, and the source (here the repo) always wins.
+this way" and "Non-negotiables" still binds — fixed length per tier, own words,
+exact locators, and the source (here the repo) always wins. Tier *count* is the
+one thing that does not carry across: a paper note ships three, a system branch
+five, for the reason given above.
 
 ## Non-negotiables
 
