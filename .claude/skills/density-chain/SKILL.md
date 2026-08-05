@@ -224,7 +224,7 @@ frame (five tiers + entity ledger with locators + commit receipts + cross-links 
 an explicit "uncovered" slot); compose the cross-cutting trunk and lattice
 yourself, since siblings cannot see each other. Author every sub-agent prompt
 under the `prompt-engineering`, `hypershot-protocol`, and `subagent-composition`
-skills (Guardrail 15).
+skills.
 
 **Output — a file pair in `docs/density-chain/`:**
 
